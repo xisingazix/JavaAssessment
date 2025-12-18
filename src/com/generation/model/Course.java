@@ -10,7 +10,6 @@ public class Course
 
     private final Module module;
 
-    //private final boolean isCredited;
 
     public Course( String code, String name, int credits, Module module)
     {
@@ -18,7 +17,7 @@ public class Course
         this.name = name;
         this.credits = credits;
         this.module = module;
-        //boolean isCredited = false;
+
     }
 
     public String getCode()
@@ -41,8 +40,6 @@ public class Course
         return module;
     }
 
-    //public boolean isCredited()
-    //{ return this.isCredited; }
 
     @Override
     public String toString()

@@ -38,8 +38,8 @@ public class PrinterHelper
         String id = scanner.next();
         System.out.println( "| Enter student email:                |" );
         String email = scanner.next();
-        System.out.println( "| Enter student birth date(mm/dd/yyyy)|" );
-        DateFormat formatter = new SimpleDateFormat( "mm/dd/yyyy");
+        System.out.println( "| Enter student birth date in this format(JAN/30/1999)|" );
+        DateFormat formatter = new SimpleDateFormat("MMM/dd/yyyy"); //Edited the format to properly record the month
 
         //TODO validate date format and catch exception to avoid crash
 
@@ -52,7 +52,7 @@ public class PrinterHelper
                 dateValidated = true;
             }catch (Exception exception){
                 System.out.println("Date is not valid");
-
+                System.out.println("Please enter in valid date format (JAN/30/1999)");
             }
         }while(!dateValidated);
 

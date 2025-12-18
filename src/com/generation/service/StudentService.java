@@ -3,16 +3,12 @@ package com.generation.service;
 import com.generation.model.Course;
 import com.generation.model.Student;
 
-import java.sql.SQLOutput;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class StudentService
 {
     private final Map<String, Student> students = new HashMap<>();
-
+    private final List<Course> creditedCourse = new ArrayList<>();
     //TODO - generate dummy students
     public StudentService(){
         //dummy data for construction to be removed before shipping
@@ -75,19 +71,38 @@ public class StudentService
             students.get( studentId ).enrollToCourse( course );
         }
     }
+
+    public List<Course> getCreditedCourse() {
+        return creditedCourse;
+    }
+    public void setCreditedCourse(Course course){
+        if(!creditedCourse.contains(course)){
+            creditedCourse.add(course);
+        }
+        else{System.out.println(course + "have already been graded.");
+        }
+    }
     // TODO -gradeStudent
     public void gradeStudent(String studentId, Course course ){
         // Find the student by the id
+
         Student student = students.get(studentId);
-
-        student.setGrade(course.getCredits());
-
-        System.out.println("Total grade of student: "
-                            + studentId
-                            + " is: "
-                            + student.getGrade()
-        );
+        if(!creditedCourse.contains(course)) {  //Checks if the course have already been credited
+            student.setGrade(course.getCredits());
+            setCreditedCourse(course);
+        }else{
+            System.out.println("Your graded courses are : ");    // Shows user all courses that are already graded
+           for(Course c : creditedCourse ){
+               System.out.println(c.getCode());
+           }
+        }
+        if (student.getGrade() < 50) {
+            System.out.println(String.format("Total credit of student: %s is %.0f, you will ned %.0f more credits to graduate", studentId, student.getGrade(), 50 - student.getGrade()));
+        } else {
+            System.out.println("Congratulations! You have enough credits to Graduate!");
+        }
     }
+
 
 
 }
